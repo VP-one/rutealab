@@ -1,0 +1,60 @@
+name: Pruebas
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1' # todos los lunes, una tanda nueva de topologías al azar
+
+# El workflow solo lee el código: no publica, no comenta y no usa secretos.
+permissions:
+  contents: read
+
+# Un push nuevo cancela la corrida anterior de la misma rama (el banco tarda unos 35 minutos).
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Las acciones van fijadas por commit; el comentario dice a qué versión corresponde.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  diferencial:
+    # RuteáLab contra RouterOS real (MikroTik CHR) y Linux con FRRouting: ver test/diff/README.md
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y frr iproute2 iputils-ping traceroute iptables qemu-system-x86 qemu-utils dnsmasq-base udhcpc
+      # RouterOS real para los casos MikroTik. Si no se puede bajar o la imagen no es la esperada, la corrida falla:
+      # dar verde sin haber probado contra RouterOS sería mentir con la insignia.
+      - name: MikroTik CHR
+        env:
+          CHR_VERSION: 7.24.7
+          # sha256 de chr-7.24.7.img, la imagen con la que se armó el banco (no es un checksum publicado por MikroTik)
+          CHR_SHA256: ffd92a0ba34300268bbb2525ae9847b2a68b578e4dbd67b09ec4a202767da57d
+        run: |
+          curl -fsSL --retry 3 -o chr.zip "https://download.mikrotik.com/routeros/$CHR_VERSION/chr-$CHR_VERSION.img.zip"
+          unzip -o chr.zip -d test/diff/chr
+          echo "$CHR_SHA256  test/diff/chr/chr-$CHR_VERSION.img" | sha256sum -c -
+      - run: sudo systemctl stop frr || true
+      - name: Banco diferencial
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: sudo REQUIRE_CHR=1 node test/diff/run.mjs --fuzz 12 --seed "$RUN_NUMBER" --json diff-report.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: informe-diferencial, path: diff-report.json }

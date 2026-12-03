@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "fixed": 33,
+  "fixedEqual": 33,
+  "linux": 17,
+  "mikrotik": 16,
+  "fuzz": 4,
+  "fuzzEqual": 4,
+  "retried": 0,
+  "seed": 1201,
+  "chr": "7.24.7",
+  "frr": "8.4.4"
+}

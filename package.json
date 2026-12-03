@@ -1,0 +1,25 @@
+{
+  "name": "rutealab",
+  "version": "1.0.0",
+  "description": "RuteáLab: protocolos de red explicados paso a paso y laboratorio con Cisco, MikroTik y TP-Link, en el navegador",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "test:diff": "node test/diff/run.mjs",
+    "test:fuzz": "node test/diff/run.mjs --only ninguno --fuzz 20"
+  },
+  "keywords": [],
+  "author": "Valentino Peralta",
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource/chakra-petch": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "esbuild": "^0.28.2"
+  },
+  "type": "module",
+  "private": true
+}
