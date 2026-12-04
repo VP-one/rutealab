@@ -896,6 +896,8 @@ button.logo:hover svg { transform: rotate(-8deg) scale(1.08); }
 .in-foot p { margin: 6px 0 0; color: var(--tx2); }
 .in-foot nav { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
 .in-foot nav a, .in-proof a { text-decoration: none; }
+.in-foot .in-by { color: var(--tx); font-weight: 700; text-decoration: none; }
+.in-foot .in-by:hover, .in-foot .in-by:focus-visible { color: var(--acc2); text-decoration: underline; }
 .in-foot nav a:hover, .in-foot nav a:focus-visible, .in-proof a:hover, .in-proof a:focus-visible { text-decoration: underline; }
 .in-disc { font-size: 12px; color: var(--tx3) !important; max-width: 720px; justify-self: end; text-align: right; }
 @media (max-width: 900px) {
