@@ -57,7 +57,7 @@ const page = ({ head = '', css, body }) => `<!DOCTYPE html>
 <meta property="og:image:alt" content="RuteáLab: mirá cómo viaja un paquete. Laboratorio de redes con Cisco, MikroTik y TP-Link, probado contra RouterOS real y Linux con FRRouting.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rutealab.vercel.app/og.png">
-<meta name="author" content="Valentino Peralta">
+<meta name="author" content="Valentino Eloy">
 <link rel="icon" href="data:image/svg+xml,${fav}">
 ${head}<style>${css}</style>
 </head>
