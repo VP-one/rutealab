@@ -67,6 +67,10 @@ RuteáLab es un simulador educativo de la **lógica** de red, no un emulador: no
 
 No está afiliado a Cisco, MikroTik ni TP-Link; los nombres se usan solo para describir con qué es compatible.
 
+## Contacto
+
+¿Dudas, ideas o algo que no da igual que el equipo real? Abrí un [issue](https://github.com/VP-one/rutealab/issues) o escribí a rutealab@gmail.com.
+
 ## Licencia
 
 MIT — ver `LICENSE`.

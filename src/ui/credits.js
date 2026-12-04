@@ -5,5 +5,5 @@ export const AUTHOR = {
   github: 'https://github.com/VP-one',
   repo: 'https://github.com/VP-one/rutealab',
   issues: 'https://github.com/VP-one/rutealab/issues',
-  email: '', // a dónde llegan los reportes de diferencias mientras no haya issues de GitHub
+  email: 'rutealab@gmail.com', // contacto y reportes por mail (alternativa privada al issue público)
 };
