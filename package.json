@@ -12,7 +12,7 @@
     "test:fuzz": "node test/diff/run.mjs --only ninguno --fuzz 20"
   },
   "keywords": [],
-  "author": "Valentino Peralta",
+  "author": "Valentino Eloy Peralta Lucentini",
   "license": "MIT",
   "devDependencies": {
     "@fontsource/chakra-petch": "^5.3.0",

@@ -8,7 +8,7 @@
 
 ![Modo Simulación: un ping del Wi-Fi de invitados al servidor de archivos, descartado por el firewall del router de borde](docs/img/demo.gif)
 
-Hecho por **Valentino Eloy** (Buenos Aires, Argentina).
+Hecho por **Valentino Eloy Peralta Lucentini** (Buenos Aires, Argentina).
 
 **¿Qué tan real es?** Lo marcado como verificado se compara automáticamente, en cada cambio del código, contra software real: RouterOS de verdad (MikroTik CHR en una máquina virtual) y una red de Linux con FRRouting e iptables. Son 33 escenarios fijos (16 contra RouterOS y 17 contra Linux) más topologías al azar en cada corrida. La misma topología y la misma configuración van a los dos lados, y se comparan rutas, ping, traceroute, conexiones y NAT. **No hay ningún Cisco en esas pruebas:** lo de Cisco se compara con FRRouting e iptables, con la config IOS traducida, y algunas partes (spanning-tree, el formato de `show ip route`, los errores de IOS) solo con Packet Tracer, a mano. Detalle en [`test/diff/README.md`](test/diff/README.md) y [`docs/comparacion-packet-tracer.md`](docs/comparacion-packet-tracer.md); dentro de la página, «¿Qué tan real es?» dice de cada función con qué se comparó. RuteáLab no está afiliado a Cisco, MikroTik ni TP-Link.
 
